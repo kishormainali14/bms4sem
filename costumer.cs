@@ -12,11 +12,11 @@ using Microsoft.Data.SqlClient;
 
 namespace BMS
 {
-    public partial class Customer : Form
+    public partial class CustomerForm : Form
     {
         private readonly System.Data.SqlClient.SqlCommand con;
 
-        public Customer()
+        public CustomerForm()
         {
             InitializeComponent();
         }
@@ -50,7 +50,7 @@ namespace BMS
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-
+           
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True")) { 
             con.Open();
                 using (System.Data.SqlClient.SqlCommand checkCmd = new System.Data.SqlClient.SqlCommand("SELECT COUNT(*) FROM customers WHERE customer_id = @customer_id", con))
@@ -60,7 +60,7 @@ namespace BMS
 
                     if (count > 0)
                     {
-                        MessageBox.Show("Customer ID already exists. Please use a different ID.");
+                        MessageBox.Show("CustomerForm ID already exists. Please use a different ID.");
                         return;
                     }
                 }

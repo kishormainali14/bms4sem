@@ -22,6 +22,12 @@ namespace BMS
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            // Validate TID first
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show(" EID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
@@ -58,6 +64,12 @@ namespace BMS
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+            // Validate TID first
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("EID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
@@ -142,19 +154,19 @@ namespace BMS
 
         private void btnDelete_Click_1(object sender, EventArgs e)
         {
-            //using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
-            //{
-            //    con.Open();
+            using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
+            {
+                con.Open();
 
-            //    using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("delete empllyee where eid=@eid", con))
-            //    {
-            //        cnn.Parameters.AddWithValue("@EID", Convert.ToInt32(textBox1.Text));
-            //        cnn.ExecuteNonQuery();
-            //        cnn.Clone();
-            //        MessageBox.Show("Record deleted Successfully!");
-            //    }
-            //}
-            //RefreshData();
+                using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("delete empllyee where eid=@eid", con))
+                {
+                    cnn.Parameters.AddWithValue("@EID", Convert.ToInt32(textBox1.Text));
+                    cnn.ExecuteNonQuery();
+                    cnn.Clone();
+                    MessageBox.Show("Record deleted Successfully!");
+                }
+            }
+            RefreshData();
         }
 
         private void Employee_Load_1(object sender, EventArgs e)
@@ -164,11 +176,17 @@ namespace BMS
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            // Validate TID first
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("EID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
 
-                using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("delete employee where eid=@eid", con))
+                using System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("delete [employee] where EID=@EID", con);
                 {
                     cnn.Parameters.AddWithValue("@EID", Convert.ToInt32(textBox1.Text));
                     cnn.ExecuteNonQuery();
@@ -177,6 +195,7 @@ namespace BMS
                 }
             }
             RefreshData();
+        
         }
     }
 

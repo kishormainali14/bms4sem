@@ -1,6 +1,6 @@
 ﻿namespace BMS
 {
-    partial class Customer
+    partial class CustomerForm
     {
         /// <summary>
         /// Required designer variable.
@@ -257,7 +257,7 @@
             dataGridView1.TabIndex = 3;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
-            // Customer
+            // CustomerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -267,9 +267,9 @@
             Controls.Add(pictureBox1);
             Controls.Add(panel2);
             Controls.Add(panel1);
-            Name = "Customer";
+            Name = "CustomerForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Customer";
+            Text = "CustomerForm";
             Load += Customer_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

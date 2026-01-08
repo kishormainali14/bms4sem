@@ -30,7 +30,9 @@
         {
             panel1 = new Panel();
             label1 = new Label();
+            textBox2 = new TextBox();
             panel2 = new Panel();
+            comboBox1 = new ComboBox();
             textBox5 = new TextBox();
             dateTimePicker1 = new DateTimePicker();
             btnDelete = new Button();
@@ -39,7 +41,6 @@
             btnSave = new Button();
             textBox4 = new TextBox();
             textBox3 = new TextBox();
-            textBox2 = new TextBox();
             label6 = new Label();
             label5 = new Label();
             label4 = new Label();
@@ -57,6 +58,7 @@
             // 
             panel1.BackColor = Color.FromArgb(64, 64, 64);
             panel1.Controls.Add(label1);
+            panel1.Controls.Add(textBox2);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
@@ -74,9 +76,18 @@
             label1.TabIndex = 0;
             label1.Text = "Account";
             // 
+            // textBox2
+            // 
+            textBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textBox2.Location = new Point(498, 3);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(302, 30);
+            textBox2.TabIndex = 6;
+            // 
             // panel2
             // 
             panel2.BorderStyle = BorderStyle.Fixed3D;
+            panel2.Controls.Add(comboBox1);
             panel2.Controls.Add(textBox5);
             panel2.Controls.Add(dateTimePicker1);
             panel2.Controls.Add(btnDelete);
@@ -85,7 +96,6 @@
             panel2.Controls.Add(btnSave);
             panel2.Controls.Add(textBox4);
             panel2.Controls.Add(textBox3);
-            panel2.Controls.Add(textBox2);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label4);
@@ -95,6 +105,16 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(722, 293);
             panel2.TabIndex = 2;
+            // 
+            // comboBox1
+            // 
+            comboBox1.AccessibleName = "";
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(266, 57);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(302, 28);
+            comboBox1.TabIndex = 1;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // textBox5
             // 
@@ -174,14 +194,6 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(302, 30);
             textBox3.TabIndex = 7;
-            // 
-            // textBox2
-            // 
-            textBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox2.Location = new Point(266, 57);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(302, 30);
-            textBox2.TabIndex = 6;
             // 
             // label6
             // 
@@ -308,5 +320,6 @@
         private DataGridView dataGridView1;
         private DateTimePicker dateTimePicker1;
         private TextBox textBox5;
+        private ComboBox comboBox1;
     }
 }

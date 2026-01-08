@@ -36,6 +36,34 @@ namespace BMS
 
         private void button1_Click(object sender, EventArgs e)
         {
+            var username= textBox1.Text;
+            var password= textBox2.Text;
+            var confirmPassword= textBox4.Text;
+
+            if(password != confirmPassword)
+            {
+                MessageBox.Show("Passwords do not match!");
+                return;
+            }
+
+            var sqlQuery="INSERT INTO Users (Username, Password) VALUES (@Username, @Password)";
+
+            using (System.Data.SqlClient.SqlConnection connection = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
+            {
+                using(var command=new System.Data.SqlClient.SqlCommand(sqlQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@Username", username);
+                    command.Parameters.AddWithValue("@Password", password);
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                    connection.Close();
+                    MessageBox.Show("User added successfully!");
+                }
+            }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
 
         }
     }

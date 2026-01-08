@@ -1,4 +1,5 @@
-﻿namespace BMS
+﻿
+namespace BMS
 {
     partial class dashboaed
     {
@@ -52,7 +53,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(800, 84);
+            panel1.Size = new Size(902, 84);
             panel1.TabIndex = 0;
             // 
             // label1
@@ -61,7 +62,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.White;
-            label1.Location = new Point(166, 21);
+            label1.Location = new Point(217, 21);
             label1.Name = "label1";
             label1.Size = new Size(502, 46);
             label1.TabIndex = 0;
@@ -75,9 +76,9 @@
             panel2.BorderStyle = BorderStyle.Fixed3D;
             panel2.Controls.Add(lblcount1);
             panel2.Controls.Add(label3);
-            panel2.Location = new Point(49, 135);
+            panel2.Location = new Point(100, 135);
             panel2.Name = "panel2";
-            panel2.Size = new Size(238, 136);
+            panel2.Size = new Size(248, 136);
             panel2.TabIndex = 4;
             // 
             // lblcount1
@@ -111,9 +112,9 @@
             panel3.BorderStyle = BorderStyle.Fixed3D;
             panel3.Controls.Add(lblcount2);
             panel3.Controls.Add(label5);
-            panel3.Location = new Point(534, 135);
+            panel3.Location = new Point(585, 129);
             panel3.Name = "panel3";
-            panel3.Size = new Size(238, 136);
+            panel3.Size = new Size(238, 142);
             panel3.TabIndex = 5;
             // 
             // lblcount2
@@ -122,7 +123,7 @@
             lblcount2.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblcount2.ForeColor = Color.White;
             lblcount2.ImageAlign = ContentAlignment.MiddleRight;
-            lblcount2.Location = new Point(66, 70);
+            lblcount2.Location = new Point(87, 65);
             lblcount2.Name = "lblcount2";
             lblcount2.Size = new Size(33, 38);
             lblcount2.TabIndex = 1;
@@ -147,7 +148,7 @@
             panel4.BorderStyle = BorderStyle.Fixed3D;
             panel4.Controls.Add(lblcount3);
             panel4.Controls.Add(label7);
-            panel4.Location = new Point(294, 318);
+            panel4.Location = new Point(345, 318);
             panel4.Name = "panel4";
             panel4.Size = new Size(238, 136);
             panel4.TabIndex = 6;
@@ -181,7 +182,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.Screenshot_2025_07_26_2126321;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(800, 532);
+            ClientSize = new Size(902, 532);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);

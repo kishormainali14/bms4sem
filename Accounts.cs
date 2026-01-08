@@ -23,6 +23,12 @@ namespace BMS
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            // Validate Account_id first
+            if (string.IsNullOrWhiteSpace(textBox5.Text))
+            {
+                MessageBox.Show("Account ID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
@@ -61,14 +67,20 @@ namespace BMS
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+            // Validate Account_id first
+            if (string.IsNullOrWhiteSpace(textBox5.Text))
+            {
+                MessageBox.Show("Account ID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
-            { 
+            {
                 con.Open();
                 using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("update account set account_id=@account_id,account_type=@account_type,balance=@balance,date_opened=@date_opened ,customer_name=@customer_name where account_id=@account_id", con))
                 {
 
                     cnn.Parameters.AddWithValue("@account_id", int.Parse(textBox5.Text));
-                    cnn.Parameters.AddWithValue("@account_type", textBox2.Text);
+                    cnn.Parameters.AddWithValue("@account_type", comboBox1.SelectedItem.ToString());
                     cnn.Parameters.AddWithValue("@balance", textBox3.Text);
                     cnn.Parameters.AddWithValue("@date_opened", dateTimePicker1.Value);
                     cnn.Parameters.AddWithValue("@customer_name", textBox4.Text);
@@ -79,9 +91,43 @@ namespace BMS
             }
             RefreshData();
         }
+        private void accounts_load(object sender, EventArgs e)
+
+
+        {
+            comboBox1.Items.Clear();
+            comboBox1.Items.Add("Normal Saving");
+            comboBox1.Items.Add("Current Account");
+            comboBox1.Items.Add("Fixed Deposit Account (FD)");
+
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+
+
+            using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
+            {
+                con.Open();
+                using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("select * from [accounts]", con))
+                {
+                    System.Data.SqlClient.SqlDataAdapter da = new System.Data.SqlClient.SqlDataAdapter(cnn);
+                    DataTable table = new DataTable();
+                    da.Fill(table);
+                    dataGridView1.DataSource = table;
+                }
+            }
+        }
+
+
+
+
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
-
+            // Validate Account_id first
+            if (string.IsNullOrWhiteSpace(textBox5.Text))
+            {
+                MessageBox.Show("Account ID is not selected");
+                return;
+            }
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
@@ -155,6 +201,32 @@ namespace BMS
             }
         }
 
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            {
+
+                {
+                    comboBox1.Items.Clear();
+                    comboBox1.Items.Add("Normal Saving");
+                    comboBox1.Items.Add("Current Account");
+                    comboBox1.Items.Add("Fixed Deposit Account (FD)");
+                    
+
+                    comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+
+                    // Load DataGridView
+                    using (SqlConnection con = new SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
+                    {
+                        con.Open();
+                        SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM accounts", con);
+                        DataTable table = new DataTable();
+                        da.Fill(table);
+                        dataGridView1.DataSource = table;
+                    }
+                }
+            }
+
+        }
     }
 }
  

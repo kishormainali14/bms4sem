@@ -19,7 +19,7 @@
 
         private void Customer_Click(object sender, EventArgs e)
         {
-            Customer customerForm = new Customer();
+            CustomerForm customerForm = new CustomerForm();
             customerForm.Show();
         }
 
@@ -69,7 +69,30 @@
         {
             Employee en = new Employee();
             en.Show();
-            
+
+        }
+
+        private void userAdd_click(object sender, EventArgs e)
+        {
+            adduser en = new adduser();
+            en.Show();
+
+        }
+
+        private void logout_Click(object sender, EventArgs e)
+        {
+            Form1 form1 = new Form1();
+            form1.Show();
+        }
+
+        private void timer6_Tick(object sender, EventArgs e)
+        {
+
+        }
+
+        private void timer3_Tick(object sender, EventArgs e)
+        {
+
         }
     }
 }

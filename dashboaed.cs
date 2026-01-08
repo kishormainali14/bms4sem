@@ -40,16 +40,17 @@ namespace BMS
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
-               
+
                 using (System.Data.SqlClient.SqlCommand comm = new System.Data.SqlClient.SqlCommand("SELECT COUNT(*) FROM customers ", con))
                 {
-                    
+
                     int count = Convert.ToInt32(comm.ExecuteScalar());
                     if (count > 0)
                     {
                         lblcount1.Text = count.ToString(count.ToString());
                     }
-                    else {
+                    else
+                    {
                         lblcount1.Text = "0";
                     }
                     con.Close();
@@ -100,5 +101,6 @@ namespace BMS
                 }
             }
         }
-    }
-}
+            }
+        }
+    

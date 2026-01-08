@@ -30,9 +30,11 @@
         {
             panel1 = new Panel();
             label1 = new Label();
-            panel2 = new Panel();
-            label8 = new Label();
             textBox4 = new TextBox();
+            panel2 = new Panel();
+            testCustomerElm = new ComboBox();
+            comboBox1 = new ComboBox();
+            label8 = new Label();
             label7 = new Label();
             dateTimePicker3 = new DateTimePicker();
             btnDelete = new Button();
@@ -41,7 +43,6 @@
             btnSave = new Button();
             textBox5 = new TextBox();
             textBox3 = new TextBox();
-            textBox2 = new TextBox();
             textBox1 = new TextBox();
             label6 = new Label();
             label5 = new Label();
@@ -60,6 +61,7 @@
             // 
             panel1.BackColor = Color.FromArgb(64, 64, 64);
             panel1.Controls.Add(label1);
+            panel1.Controls.Add(textBox4);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
@@ -77,11 +79,21 @@
             label1.TabIndex = 0;
             label1.Text = "Loan";
             // 
+            // textBox4
+            // 
+            textBox4.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textBox4.Location = new Point(515, 21);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(259, 30);
+            textBox4.TabIndex = 16;
+            textBox4.TextChanged += textBox4_TextChanged;
+            // 
             // panel2
             // 
             panel2.BorderStyle = BorderStyle.Fixed3D;
+            panel2.Controls.Add(testCustomerElm);
+            panel2.Controls.Add(comboBox1);
             panel2.Controls.Add(label8);
-            panel2.Controls.Add(textBox4);
             panel2.Controls.Add(label7);
             panel2.Controls.Add(dateTimePicker3);
             panel2.Controls.Add(btnDelete);
@@ -90,7 +102,6 @@
             panel2.Controls.Add(btnSave);
             panel2.Controls.Add(textBox5);
             panel2.Controls.Add(textBox3);
-            panel2.Controls.Add(textBox2);
             panel2.Controls.Add(textBox1);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(label5);
@@ -103,6 +114,22 @@
             panel2.TabIndex = 3;
             panel2.Paint += panel2_Paint;
             // 
+            // testCustomerElm
+            // 
+            testCustomerElm.FormattingEnabled = true;
+            testCustomerElm.Location = new Point(198, 234);
+            testCustomerElm.Name = "testCustomerElm";
+            testCustomerElm.Size = new Size(259, 28);
+            testCustomerElm.TabIndex = 18;
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(198, 59);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(259, 28);
+            comboBox1.TabIndex = 1;
+            // 
             // label8
             // 
             label8.AutoSize = true;
@@ -112,15 +139,6 @@
             label8.Size = new Size(90, 23);
             label8.TabIndex = 17;
             label8.Text = "Loan_Date";
-            // 
-            // textBox4
-            // 
-            textBox4.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox4.Location = new Point(198, 231);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(259, 30);
-            textBox4.TabIndex = 16;
-            textBox4.TextChanged += textBox4_TextChanged;
             // 
             // label7
             // 
@@ -173,7 +191,7 @@
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(108, 47);
             btnAdd.TabIndex = 11;
-            btnAdd.Text = "Add";
+            btnAdd.Text = "Refresh";
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 
@@ -204,14 +222,6 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(259, 30);
             textBox3.TabIndex = 7;
-            // 
-            // textBox2
-            // 
-            textBox2.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox2.Location = new Point(198, 61);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(259, 30);
-            textBox2.TabIndex = 6;
             // 
             // textBox1
             // 
@@ -270,6 +280,7 @@
             label2.Size = new Size(71, 23);
             label2.TabIndex = 0;
             label2.Text = "Loan_ID";
+            label2.Visible = false;
             // 
             // pictureBox1
             // 
@@ -315,6 +326,11 @@
             ResumeLayout(false);
         }
 
+        private void label7_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
 
         private Panel panel1;
@@ -327,7 +343,6 @@
         private Button btnSave;
         private TextBox textBox5;
         private TextBox textBox3;
-        private TextBox textBox2;
         private TextBox textBox1;
         private Label label6;
         private Label label5;
@@ -339,5 +354,8 @@
         private TextBox textBox4;
         private Label label8;
         private DataGridView dataGridView1;
+        private ComboBox comboBox1;
+        private ComboBox comboBox2;
+        private ComboBox testCustomerElm;
     }
 }

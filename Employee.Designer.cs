@@ -1,4 +1,5 @@
-﻿namespace BMS
+﻿
+namespace BMS
 {
     partial class Employee
     {
@@ -93,6 +94,7 @@
             // 
             // btnDelete
             // 
+            btnDelete.AccessibleName = "btnDelete";
             btnDelete.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDelete.Location = new Point(312, 212);
             btnDelete.Name = "btnDelete";
@@ -100,6 +102,7 @@
             btnDelete.TabIndex = 13;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnUpdate
             // 
@@ -258,5 +261,6 @@
         private Label label2;
         private DataGridView dataGridView1;
         private PictureBox pictureBox1;
+        private EventHandler btnDelete_Click_2;
     }
 }

@@ -137,7 +137,7 @@
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(108, 47);
             btnAdd.TabIndex = 11;
-            btnAdd.Text = "Add";
+            btnAdd.Text = "Refresh";
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 

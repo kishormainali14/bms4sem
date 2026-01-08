@@ -104,26 +104,46 @@ namespace BMS
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
+            // Validate TID first
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("TID is not selected");
+                return;
+            }
+
+            int tid = Convert.ToInt32(textBox1.Text);
+
+            using (SqlConnection con = new SqlConnection(
+                @"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
-                using (System.Data.SqlClient.SqlCommand cnn = new System.Data.SqlClient.SqlCommand("update [transaction] set  transaction_type=@transaction_type,amount=@amount,transaction_date=@transaction_date,account_id=@account_id where tid=@tid ", con))
-                {
 
-                    cnn.Parameters.AddWithValue("@TID", Convert.ToInt32(textBox1.Text));
-                    cnn.Parameters.AddWithValue("@Transaction_Type", textBox2.Text);
-                    cnn.Parameters.AddWithValue("@Amount", textBox3.Text);
-                    cnn.Parameters.AddWithValue("@Transaction_Date", dateTimePicker2.Value);
-                    cnn.Parameters.AddWithValue("@Account_id", textBox5.Text);
+                using (SqlCommand cnn = new SqlCommand(
+                    "UPDATE [transaction] SET transaction_type=@transaction_type, amount=@amount, transaction_date=@transaction_date, account_id=@account_id WHERE tid=@tid",
+                    con))
+                {
+                    cnn.Parameters.AddWithValue("@tid", tid);
+                    cnn.Parameters.AddWithValue("@transaction_type", textBox2.Text);
+                    cnn.Parameters.AddWithValue("@amount", textBox3.Text);
+                    cnn.Parameters.AddWithValue("@transaction_date", dateTimePicker2.Value);
+                    cnn.Parameters.AddWithValue("@account_id", textBox5.Text);
+
                     cnn.ExecuteNonQuery();
-                    cnn.Clone();
-                    MessageBox.Show("Record updated Successfully!");
+                    MessageBox.Show("Record updated successfully!");
                 }
             }
         }
 
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("TID is not selected");
+                return;
+            }
+
+            int tid = Convert.ToInt32(textBox1.Text);
             using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(@"Server=KISHORS-PC;Database=BMS;Trusted_Connection=True;TrustServerCertificate=True"))
             {
                 con.Open();
